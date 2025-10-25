@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+python-dotenv
+langgraph
+langchain-openai
+langgraph-checkpoint-sqlite
