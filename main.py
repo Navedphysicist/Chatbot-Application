@@ -56,6 +56,7 @@ def initialize_chat():
 
         # 6️⃣ Compile chatbot
         workflow = graph.compile(checkpointer=memory)
+        # workflow = graph.compile()
         return workflow
 
     except Exception as e:
@@ -88,9 +89,11 @@ def chat_endpoint(payload: ChatRequest):
             return {"Error": "AI Service is not available!"}
 
         # Pass user question to chatbot
-        result = chatbot.invoke({"messages": payload.question}, config=config)
+        result = chatbot.invoke({"messages": payload.question},config=config)
 
         return {"response": result["messages"][-1].content}
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Something went wrong: {e}")
+    
+    
